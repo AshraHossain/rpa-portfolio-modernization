@@ -1,0 +1,140 @@
+{
+  "title": "RPA Portfolio Operations",
+  "uid": "rpa-portfolio-ops",
+  "tags": ["rpa", "portfolio"],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Portfolio Health",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 0},
+      "targets": [{
+        "expr": "min(rpa_bot_health)",
+        "legendFormat": "Health"
+      }],
+      "options": {
+        "colorMode": "background",
+        "thresholds": {
+          "steps": [
+            {"color": "red", "value": 0},
+            {"color": "green", "value": 1}
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Active Bots",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 0},
+      "targets": [{
+        "expr": "count(rpa_bot_health == 1)",
+        "legendFormat": "Active"
+      }],
+      "options": {
+        "colorMode": "background",
+        "thresholds": {
+          "steps": [
+            {"color": "red", "value": 0},
+            {"color": "orange", "value": 1},
+            {"color": "green", "value": 4}
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Portfolio Success Rate (1h)",
+      "type": "gauge",
+      "gridPos": {"h": 4, "w": 8, "x": 8, "y": 0},
+      "targets": [{
+        "expr": "sum(rate(rpa_bot_runs_total{outcome='success'}[1h])) / sum(rate(rpa_bot_runs_total[1h]))",
+        "legendFormat": "Success Rate"
+      }],
+      "options": {
+        "thresholds": {
+          "steps": [
+            {"color": "red", "value": 0},
+            {"color": "orange", "value": 0.95},
+            {"color": "green", "value": 0.99}
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Bot Failure Rate Over Time",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+      "targets": [{
+        "expr": "rate(rpa_bot_runs_total{outcome='failed'}[5m])",
+        "legendFormat": "{{bot_id}}"
+      }],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {"lineWidth": 2},
+          "thresholds": {
+            "steps": [{"color": "green", "value": 0}, {"color": "red", "value": 0.01}]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Run Duration P95 (seconds)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+      "targets": [{
+        "expr": "histogram_quantile(0.95, rate(rpa_bot_run_duration_seconds_bucket[5m]))",
+        "legendFormat": "{{bot_id}} p95"
+      }]
+    },
+    {
+      "id": 6,
+      "title": "BOT-004 Reconciliation Match Rate",
+      "type": "gauge",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 12},
+      "targets": [{
+        "expr": "rpa_recon_match_rate",
+        "legendFormat": "Match Rate"
+      }],
+      "options": {
+        "thresholds": {
+          "steps": [
+            {"color": "red", "value": 0},
+            {"color": "orange", "value": 0.95},
+            {"color": "green", "value": 0.99}
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "BOT-005 Compliant Controls",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 12},
+      "targets": [
+        {"expr": "rpa_compliance_controls_compliant", "legendFormat": "Compliant"},
+        {"expr": "rpa_compliance_controls_noncompliant", "legendFormat": "Non-Compliant"}
+      ],
+      "options": {
+        "colorMode": "background",
+        "thresholds": {
+          "steps": [{"color": "green", "value": 0}]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Records Processed / min",
+      "type": "timeseries",
+      "gridPos": {"h": 4, "w": 12, "x": 12, "y": 12},
+      "targets": [{
+        "expr": "rate(rpa_bot_records_processed_total[1m]) * 60",
+        "legendFormat": "{{bot_id}}"
+      }]
+    }
+  ]
+}

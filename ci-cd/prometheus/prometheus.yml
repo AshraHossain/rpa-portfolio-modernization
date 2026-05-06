@@ -19,37 +19,37 @@ scrape_configs:
       - targets: ["localhost:9090"]
 
   - job_name: bot-001-invoice-processor
-    static_configs:
-      - targets: ["bot-001:8001"]
     metrics_path: /metrics
     scrape_interval: 15s
-    labels:
-      bot_id: BOT-001
-      bot_name: invoice-processor
+    static_configs:
+      - targets: ["bot-001:8001"]
+        labels:
+          bot_id: BOT-001
+          bot_name: invoice-processor
 
   - job_name: bot-002-employee-onboarding
+    metrics_path: /metrics
     static_configs:
       - targets: ["bot-002:8002"]
-    metrics_path: /metrics
-    labels:
-      bot_id: BOT-002
-      bot_name: employee-onboarding
+        labels:
+          bot_id: BOT-002
+          bot_name: employee-onboarding
 
   - job_name: bot-004-data-reconciliation
+    metrics_path: /metrics
     static_configs:
       - targets: ["bot-004:8004"]
-    metrics_path: /metrics
-    labels:
-      bot_id: BOT-004
-      bot_name: data-reconciliation
+        labels:
+          bot_id: BOT-004
+          bot_name: data-reconciliation
 
   - job_name: bot-005-compliance-audit
+    metrics_path: /metrics
     static_configs:
       - targets: ["bot-005:8005"]
-    metrics_path: /metrics
-    labels:
-      bot_id: BOT-005
-      bot_name: compliance-audit
+        labels:
+          bot_id: BOT-005
+          bot_name: compliance-audit
 
   - job_name: postgres-exporter
     static_configs:

@@ -1,8 +1,6 @@
 global:
   smtp_smarthost: "smtp.acme.com:587"
   smtp_from: "rpa-alerts@acme.com"
-  smtp_auth_username: "rpa-alerts@acme.com"
-  smtp_auth_password: "${SMTP_PASSWORD}"
   smtp_require_tls: true
 
 route:
@@ -13,50 +11,40 @@ route:
   receiver: ops-email
 
   routes:
-    - match:
-        severity: critical
+    - matchers:
+        - severity = critical
       receiver: ops-pagerduty
       continue: true
 
-    - match:
-        alertname: ComplianceControlNonCompliant
+    - matchers:
+        - alertname = ComplianceControlNonCompliant
       receiver: compliance-team
       continue: true
 
-    - match:
-        alertname: ReconciliationMatchRateLow
+    - matchers:
+        - alertname = ReconciliationMatchRateLow
       receiver: finance-team
 
 receivers:
   - name: ops-email
     email_configs:
       - to: "rpa-ops@acme.com"
-        subject: "[RPA ALERT] {{ .GroupLabels.alertname }} - {{ .GroupLabels.bot_id }}"
-        body: |
-          {{ range .Alerts }}
-          Alert: {{ .Annotations.summary }}
-          Description: {{ .Annotations.description }}
-          Runbook: {{ .Annotations.runbook }}
-          {{ end }}
 
   - name: ops-pagerduty
     email_configs:
       - to: "rpa-oncall@acme.com"
-        subject: "[CRITICAL RPA] {{ .GroupLabels.alertname }}"
 
   - name: compliance-team
     email_configs:
       - to: "compliance-team@acme.com"
-        subject: "[COMPLIANCE ALERT] BOT-005 Non-Compliant Controls Detected"
 
   - name: finance-team
     email_configs:
       - to: "finance-alerts@acme.com"
-        subject: "[RECONCILIATION ALERT] Low Match Rate Detected"
 
 inhibit_rules:
-  - source_match:
-      severity: critical
-    target_match:
-      severity: warning
+  - source_matchers:
+      - severity = critical
+    target_matchers:
+      - severity = warning
     equal: ["bot_id"]

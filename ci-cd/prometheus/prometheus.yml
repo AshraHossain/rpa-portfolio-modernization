@@ -1,0 +1,60 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    environment: rpa-portfolio
+    project: ai-augmented-rpa-modernization
+
+rule_files:
+  - "alert_rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: bot-001-invoice-processor
+    static_configs:
+      - targets: ["bot-001:8001"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+    labels:
+      bot_id: BOT-001
+      bot_name: invoice-processor
+
+  - job_name: bot-002-employee-onboarding
+    static_configs:
+      - targets: ["bot-002:8002"]
+    metrics_path: /metrics
+    labels:
+      bot_id: BOT-002
+      bot_name: employee-onboarding
+
+  - job_name: bot-004-data-reconciliation
+    static_configs:
+      - targets: ["bot-004:8004"]
+    metrics_path: /metrics
+    labels:
+      bot_id: BOT-004
+      bot_name: data-reconciliation
+
+  - job_name: bot-005-compliance-audit
+    static_configs:
+      - targets: ["bot-005:8005"]
+    metrics_path: /metrics
+    labels:
+      bot_id: BOT-005
+      bot_name: compliance-audit
+
+  - job_name: postgres-exporter
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+  - job_name: redis-exporter
+    static_configs:
+      - targets: ["redis-exporter:9121"]

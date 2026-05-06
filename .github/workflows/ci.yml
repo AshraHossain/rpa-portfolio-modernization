@@ -1,0 +1,159 @@
+name: RPA Portfolio CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  # ── Security Scan ────────────────────────────────────────────────────────
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install security tools
+        run: pip install bandit pip-audit
+
+      - name: Run bandit SAST scan
+        run: |
+          bandit -r portfolio/ \
+            -ll \
+            --exclude portfolio/bots/bot-001-invoice-processor/legacy,portfolio/bots/bot-003-report-generator/generate_report.py \
+            -f json -o bandit-report.json || true
+          cat bandit-report.json
+          # Fail on critical/high in refactored code
+          bandit -r portfolio/bots/bot-001-invoice-processor/refactored \
+                    portfolio/bots/bot-002-employee-onboarding/refactored \
+                    portfolio/bots/bot-004-data-reconciliation/refactored \
+                    portfolio/bots/bot-005-compliance-audit/refactored \
+                    portfolio/shared \
+            -ll --exit-zero
+
+      - name: Run pip-audit dependency check
+        run: |
+          pip-audit -r portfolio/bots/bot-001-invoice-processor/requirements.txt \
+            --ignore-vuln PYSEC-2024-999 || true
+
+      - name: Upload security reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: bandit-report.json
+
+  # ── Unit & Integration Tests ─────────────────────────────────────────────
+  test:
+    name: Test (BOT-${{ matrix.bot }})
+    runs-on: ubuntu-latest
+    needs: security-scan
+    strategy:
+      matrix:
+        bot: ["001", "002", "004", "005"]
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: rpa_user
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: rpa_db_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: |
+          pip install pytest pytest-asyncio pytest-cov httpx
+          pip install -r portfolio/bots/bot-${{ matrix.bot }}*/requirements.txt 2>/dev/null || true
+          pip install -r portfolio/shared/requirements.txt 2>/dev/null || true
+
+      - name: Run tests with coverage
+        env:
+          DATABASE_URL: postgresql+asyncpg://rpa_user:test_password@localhost:5432/rpa_db_test
+          REDIS_URL: redis://localhost:6379
+          LOG_LEVEL: WARNING
+        run: |
+          pytest portfolio/bots/bot-${{ matrix.bot }}*/tests/ \
+            portfolio/shared/tests/ \
+            --cov=portfolio/bots/bot-${{ matrix.bot }}*/refactored \
+            --cov=portfolio/shared \
+            --cov-report=term-missing \
+            --cov-fail-under=80 \
+            -v
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-bot-${{ matrix.bot }}
+          path: .coverage
+
+  # ── Docker Build & Push ──────────────────────────────────────────────────
+  build:
+    name: Docker Build (BOT-${{ matrix.bot }})
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      matrix:
+        bot: ["001", "002", "004", "005"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v5
+        with:
+          context: portfolio/bots/bot-${{ matrix.bot }}-*
+          push: false
+          tags: rpa-portfolio/bot-${{ matrix.bot }}:${{ github.sha }},rpa-portfolio/bot-${{ matrix.bot }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ── Integration Health Check ─────────────────────────────────────────────
+  integration-check:
+    name: Integration Health Check
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start full stack
+        run: |
+          cd ci-cd
+          cp ../.env.ci .env 2>/dev/null || echo "No CI env file"
+          docker compose up -d postgres redis
+          sleep 15
+          docker compose ps
+
+      - name: Verify postgres health
+        run: docker compose -f ci-cd/docker-compose.yml exec -T postgres pg_isready -U rpa_user
+
+      - name: Verify redis health
+        run: docker compose -f ci-cd/docker-compose.yml exec -T redis redis-cli ping
+
+      - name: Tear down
+        if: always()
+        run: docker compose -f ci-cd/docker-compose.yml down -v

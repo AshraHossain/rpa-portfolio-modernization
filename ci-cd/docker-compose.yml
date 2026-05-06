@@ -1,0 +1,146 @@
+version: "3.9"
+
+networks:
+  rpa-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  prometheus_data:
+  grafana_data:
+
+services:
+
+  # ── Infrastructure ─────────────────────────────────────────────────────────
+
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rpa_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: rpa_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks: [rpa-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rpa_user -d rpa_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    networks: [rpa-net]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=30d"
+    ports: ["9090:9090"]
+    networks: [rpa-net]
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports: ["9093:9093"]
+    networks: [rpa-net]
+
+  grafana:
+    image: grafana/grafana:10.4.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    networks: [rpa-net]
+    depends_on: [prometheus]
+
+  # ── RPA Bots ───────────────────────────────────────────────────────────────
+
+  bot-001:
+    build:
+      context: ../portfolio/bots/bot-001-invoice-processor
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: ../portfolio/bots/bot-001-invoice-processor/.env
+    ports: ["8001:8001"]
+    networks: [rpa-net]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8001/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  bot-002:
+    build:
+      context: ../portfolio/bots/bot-002-employee-onboarding
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: ../portfolio/bots/bot-002-employee-onboarding/.env
+    ports: ["8002:8002"]
+    networks: [rpa-net]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8002/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  bot-004:
+    build:
+      context: ../portfolio/bots/bot-004-data-reconciliation
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: ../portfolio/bots/bot-004-data-reconciliation/.env
+    ports: ["8004:8004"]
+    networks: [rpa-net]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8004/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  bot-005:
+    build:
+      context: ../portfolio/bots/bot-005-compliance-audit
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: ../portfolio/bots/bot-005-compliance-audit/.env
+    ports: ["8005:8005"]
+    networks: [rpa-net]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8005/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

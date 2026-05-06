@@ -1,0 +1,89 @@
+groups:
+  - name: rpa-bot-health
+    interval: 15s
+    rules:
+
+      # Bot health degraded
+      - alert: BotHealthDegraded
+        expr: rpa_bot_health == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Bot {{ $labels.bot_id }} is unhealthy"
+          description: "Bot {{ $labels.bot_id }} health endpoint has reported 0 (degraded) for over 1 minute."
+          runbook: "https://wiki.acme.com/runbooks/rpa/{{ $labels.bot_id }}-health-degraded"
+
+      # Bot failure rate elevated (SYS-REQ-004: alert within 60s)
+      - alert: BotFailureRateHigh
+        expr: |
+          rate(rpa_bot_runs_total{outcome="failed"}[5m])
+          /
+          rate(rpa_bot_runs_total[5m]) > 0.01
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Bot {{ $labels.bot_id }} failure rate > 1%"
+          description: "Bot {{ $labels.bot_id }} has a failure rate of {{ $value | humanizePercentage }} over the last 5 minutes."
+          runbook: "https://wiki.acme.com/runbooks/rpa/{{ $labels.bot_id }}-failure-rate"
+
+      # Bot not running (stale last_run_timestamp)
+      - alert: BotNotRunning
+        expr: time() - rpa_bot_last_run_timestamp > 86400
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Bot {{ $labels.bot_id }} has not run in 24 hours"
+          description: "Bot {{ $labels.bot_id }} last ran at {{ $value | humanizeTimestamp }}. Expected to run at least daily."
+
+      # Bot run duration anomaly (> 2x baseline)
+      - alert: BotRunDurationAnomaly
+        expr: |
+          histogram_quantile(0.95, rate(rpa_bot_run_duration_seconds_bucket[10m])) >
+          2 * histogram_quantile(0.95, rate(rpa_bot_run_duration_seconds_bucket[1h] offset 24h))
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Bot {{ $labels.bot_id }} running significantly slower than usual"
+          description: "P95 run duration is more than 2x the 24-hour baseline. Possible upstream API degradation."
+
+  - name: rpa-compliance
+    rules:
+
+      # Compliance controls non-compliant
+      - alert: ComplianceControlNonCompliant
+        expr: rpa_compliance_controls_noncompliant > 0
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $value }} compliance control(s) NON_COMPLIANT"
+          description: "BOT-005 compliance audit detected non-compliant controls. Review audit CSV immediately."
+          runbook: "https://wiki.acme.com/runbooks/rpa/BOT-005-noncompliant"
+
+      # Reconciliation match rate low
+      - alert: ReconciliationMatchRateLow
+        expr: rpa_recon_match_rate < 0.95
+        for: 0s
+        labels:
+          severity: high
+        annotations:
+          summary: "BOT-004 reconciliation match rate {{ $value | humanizePercentage }} (< 95%)"
+          description: "GL reconciliation match rate has fallen below the 95% threshold. Finance team notification required."
+          runbook: "https://wiki.acme.com/runbooks/rpa/BOT-004-low-match-rate"
+
+  - name: infrastructure
+    rules:
+
+      # Prometheus scrape failure
+      - alert: BotMetricsScrapeFailing
+        expr: up{job=~"bot-.*"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Prometheus cannot scrape {{ $labels.job }}"
+          description: "Metrics scrape for {{ $labels.job }} has been failing for 2 minutes. Bot container may be down."

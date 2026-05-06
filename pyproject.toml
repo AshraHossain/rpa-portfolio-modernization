@@ -1,0 +1,30 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["vv/test-cases"]
+pythonpath = ["portfolio"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["portfolio"]
+omit = [
+    "portfolio/bots/*/legacy*",
+    "portfolio/bots/bot-001-invoice-processor/invoice_processor.py",
+    "portfolio/bots/bot-002-employee-onboarding/onboarding_bot.py",
+    "portfolio/bots/bot-003-report-generator/generate_report.py",
+    "portfolio/bots/bot-004-data-reconciliation/reconciliation.py",
+    "portfolio/bots/bot-005-compliance-audit/compliance_audit.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+
+[tool.bandit]
+exclude_dirs = [
+    "portfolio/bots/bot-001-invoice-processor/invoice_processor.py",
+    "portfolio/bots/bot-002-employee-onboarding/onboarding_bot.py",
+    "portfolio/bots/bot-003-report-generator",
+    "portfolio/bots/bot-004-data-reconciliation/reconciliation.py",
+    "portfolio/bots/bot-005-compliance-audit/compliance_audit.py",
+]
+skips = []

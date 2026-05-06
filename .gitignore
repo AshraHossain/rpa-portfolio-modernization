@@ -1,0 +1,42 @@
+# Secrets — never committed
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Docker
+.docker/
+
+# Bot outputs
+audit-output/
+C:/Reports/
+C:/RPA/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs (local runs)
+*.log
+!*.log.example

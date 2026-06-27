@@ -31,7 +31,12 @@ All documents baselined at project inception. See phase gate tags in git:
 
 ## Post-Baseline Changes
 
-*No post-baseline changes recorded. All changes after v1.0 will be logged below with sequential CHANGE-NNN IDs.*
+### [2026-05-06] CHANGE-001 — ci-cd/prometheus.yml, ci-cd/alertmanager.yml: Fix monitoring stack config schema errors
+**Change type**: Modification
+**Requested by**: SE Lead (found during local stack stand-up)
+**Impact assessment**: OSP-001 (monitoring stack must be operable); no other deliverables affected.
+**Approved by**: SE Lead
+**Summary**: Prometheus 2.51 and the installed Alertmanager version rejected the baselined configs. `prometheus.yml` had `labels:` at the job level instead of nested under `static_configs:` (invalid field). `alertmanager.yml` used `subject`/`body` fields in `email_configs` (not supported by `config.plain`) and old `match:` block syntax instead of `matchers:` lists. Fixed both files; all 5 stack containers (postgres, redis, prometheus, grafana, alertmanager) verified healthy after fix. See commit `f93d2c8`.
 
 ---
 

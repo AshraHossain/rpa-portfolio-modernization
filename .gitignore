@@ -41,3 +41,6 @@ Thumbs.db
 # Logs (local runs)
 *.log
 !*.log.example
+
+# graphify extraction cache (local, regenerable)
+graphify-out/cache/

@@ -1,0 +1,392 @@
+{
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\.graphify_detect.json": {
+    "mtime": 1782528706.0,
+    "ast_hash": "61b7a554a6a546d9f7b1b6e4557f28da",
+    "semantic_hash": "61b7a554a6a546d9f7b1b6e4557f28da"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\ci-cd\\init-db.sql": {
+    "mtime": 1782528640.0,
+    "ast_hash": "d2cd079560ca277669020b2b748a1e97",
+    "semantic_hash": "d2cd079560ca277669020b2b748a1e97"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\ci-cd\\grafana\\dashboards\\rpa-portfolio.json": {
+    "mtime": 1782528640.0,
+    "ast_hash": "2fdb165724190878c01709b6964fe3df",
+    "semantic_hash": "2fdb165724190878c01709b6964fe3df"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-001-invoice-processor\\invoice_processor.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "85e18c0e6d4f6d221e6623da9ca9adc3",
+    "semantic_hash": "85e18c0e6d4f6d221e6623da9ca9adc3"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-001-invoice-processor\\refactored\\__init__.py": {
+    "mtime": 1782528639.72,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-001-invoice-processor\\refactored\\config.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "435f409463be08ca007ec1b3f6c109c9",
+    "semantic_hash": "435f409463be08ca007ec1b3f6c109c9"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-001-invoice-processor\\refactored\\main.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "dcb39fc3035e7019275e4534ddfc2eb3",
+    "semantic_hash": "dcb39fc3035e7019275e4534ddfc2eb3"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-001-invoice-processor\\refactored\\runner.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "a05484f5a64312a41cb2b8dc4d43892c",
+    "semantic_hash": "a05484f5a64312a41cb2b8dc4d43892c"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-002-employee-onboarding\\onboarding_bot.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "e2f7caa95267eeb6679eecb13393e626",
+    "semantic_hash": "e2f7caa95267eeb6679eecb13393e626"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-002-employee-onboarding\\refactored\\__init__.py": {
+    "mtime": 1782528639.76,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-002-employee-onboarding\\refactored\\config.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "b86b841076b9347130ca9b7a687e78c3",
+    "semantic_hash": "b86b841076b9347130ca9b7a687e78c3"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-002-employee-onboarding\\refactored\\main.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "05829fc360bdb1e34b74eb553dee4b3a",
+    "semantic_hash": "05829fc360bdb1e34b74eb553dee4b3a"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-002-employee-onboarding\\refactored\\runner.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "d8a0ca8d5064659915a34788852161a3",
+    "semantic_hash": "d8a0ca8d5064659915a34788852161a3"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-003-report-generator\\generate_report.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "6741fbb22bfd0337f09ac69fa12cd791",
+    "semantic_hash": "6741fbb22bfd0337f09ac69fa12cd791"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-003-report-generator\\retirement_disposal.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "67d0d382d48a19199a1c26168eeaf28c",
+    "semantic_hash": "67d0d382d48a19199a1c26168eeaf28c"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-003-report-generator\\run_report.sh": {
+    "mtime": 1782528640.0,
+    "ast_hash": "46b2318e208d3fdd1a0d19f62f37926e",
+    "semantic_hash": "46b2318e208d3fdd1a0d19f62f37926e"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-004-data-reconciliation\\reconciliation.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "7c04482458cf70e8438c9cf175ce1ddd",
+    "semantic_hash": "7c04482458cf70e8438c9cf175ce1ddd"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-004-data-reconciliation\\refactored\\__init__.py": {
+    "mtime": 1782528639.8,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-004-data-reconciliation\\refactored\\config.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "39fe8226eb219283b2120aa59711a7f2",
+    "semantic_hash": "39fe8226eb219283b2120aa59711a7f2"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-004-data-reconciliation\\refactored\\main.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "d2935afedea624cfe81439c2c940d27b",
+    "semantic_hash": "d2935afedea624cfe81439c2c940d27b"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-004-data-reconciliation\\refactored\\runner.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "ab28159dabe60b131e1082ff11170964",
+    "semantic_hash": "ab28159dabe60b131e1082ff11170964"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-005-compliance-audit\\compliance_audit.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "7d5e545a64389f9fe08052fad52bc896",
+    "semantic_hash": "7d5e545a64389f9fe08052fad52bc896"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-005-compliance-audit\\refactored\\__init__.py": {
+    "mtime": 1782528639.86,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-005-compliance-audit\\refactored\\config.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "3d0da99117b01d39da0b2c31fadcb571",
+    "semantic_hash": "3d0da99117b01d39da0b2c31fadcb571"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-005-compliance-audit\\refactored\\main.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "44d86f06c07226925255688bbf88233f",
+    "semantic_hash": "44d86f06c07226925255688bbf88233f"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-005-compliance-audit\\refactored\\runner.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "371b5119e72af82a460b6c824766d1d4",
+    "semantic_hash": "371b5119e72af82a460b6c824766d1d4"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\shared\\__init__.py": {
+    "mtime": 1782528639.88,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\shared\\bot_server.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "ea5dd1362b65d7542025a040f57f615d",
+    "semantic_hash": "ea5dd1362b65d7542025a040f57f615d"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\shared\\config.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "7863a3b82e0e09faaf34464f716c5dd1",
+    "semantic_hash": "7863a3b82e0e09faaf34464f716c5dd1"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\shared\\http_client.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "f3f57a2c10d1be9e671f553df176ea0b",
+    "semantic_hash": "f3f57a2c10d1be9e671f553df176ea0b"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\shared\\logger.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "3d0ccc572f5dff0728746aca99970617",
+    "semantic_hash": "3d0ccc572f5dff0728746aca99970617"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\shared\\metrics.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "672c312325db1a39c94fe6a1399c9543",
+    "semantic_hash": "672c312325db1a39c94fe6a1399c9543"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\vv\\scripts\\locustfile.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "5fd5fda2feaf7803dd3062ef8b764cdc",
+    "semantic_hash": "5fd5fda2feaf7803dd3062ef8b764cdc"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\vv\\test-cases\\conftest.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "23fe3e78d12f4bd3b6d265a579bc2fe4",
+    "semantic_hash": "23fe3e78d12f4bd3b6d265a579bc2fe4"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\vv\\test-cases\\test_bot001_runner.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "a7df2b777b1f44993a5daa511d8f2642",
+    "semantic_hash": "a7df2b777b1f44993a5daa511d8f2642"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\vv\\test-cases\\test_bot002_runner.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "348c50d2f64cfefd60ef5f6f4a77ac97",
+    "semantic_hash": "348c50d2f64cfefd60ef5f6f4a77ac97"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\vv\\test-cases\\test_bot004_runner.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "b5a779665db96e41edaa0164eb542215",
+    "semantic_hash": "b5a779665db96e41edaa0164eb542215"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\vv\\test-cases\\test_bot005_runner.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "63005f47c26203d98dbb3ac27cdbaa28",
+    "semantic_hash": "63005f47c26203d98dbb3ac27cdbaa28"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\vv\\test-cases\\test_shared_logger.py": {
+    "mtime": 1782528640.0,
+    "ast_hash": "43f3b012661dd3f1670fc1f3e807a6f4",
+    "semantic_hash": "43f3b012661dd3f1670fc1f3e807a6f4"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\README.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "14e727dc577e9f36ffa55271097881f6",
+    "semantic_hash": "14e727dc577e9f36ffa55271097881f6"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\.github\\workflows\\ci.yml": {
+    "mtime": 1782528640.0,
+    "ast_hash": "b1933e5c9c9d66fee25f90c6466757a2",
+    "semantic_hash": "b1933e5c9c9d66fee25f90c6466757a2"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\ci-cd\\docker-compose.yml": {
+    "mtime": 1782528640.0,
+    "ast_hash": "1d9642077dad9b59351e7084e568a710",
+    "semantic_hash": "1d9642077dad9b59351e7084e568a710"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\ci-cd\\grafana\\provisioning\\dashboards\\dashboards.yml": {
+    "mtime": 1782528640.0,
+    "ast_hash": "0687d03803b30b3a45cbf3b87ce53149",
+    "semantic_hash": "0687d03803b30b3a45cbf3b87ce53149"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\ci-cd\\grafana\\provisioning\\datasources\\prometheus.yml": {
+    "mtime": 1782528640.0,
+    "ast_hash": "c02ab5d103917fb50955c20b0a63b8c3",
+    "semantic_hash": "c02ab5d103917fb50955c20b0a63b8c3"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\ci-cd\\prometheus\\alert_rules.yml": {
+    "mtime": 1782528640.0,
+    "ast_hash": "fa6f0b965961a2ec410ad6b325aa9c44",
+    "semantic_hash": "fa6f0b965961a2ec410ad6b325aa9c44"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\ci-cd\\prometheus\\alertmanager.yml": {
+    "mtime": 1782528640.0,
+    "ast_hash": "514db44ff64e513ca126214a8716c921",
+    "semantic_hash": "514db44ff64e513ca126214a8716c921"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\ci-cd\\prometheus\\prometheus.yml": {
+    "mtime": 1782528640.0,
+    "ast_hash": "cd3fe1011eb67b04c6c31697e7574344",
+    "semantic_hash": "cd3fe1011eb67b04c6c31697e7574344"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\claude-sessions\\session-001-semp-requirements-2026-05-05.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "651cbd773fbdc7464a05d6a40a719b71",
+    "semantic_hash": "651cbd773fbdc7464a05d6a40a719b71"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\claude-sessions\\session-002-portfolio-analysis-2026-05-05.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "22038ad4cfef1295e83f09d1ac05320f",
+    "semantic_hash": "22038ad4cfef1295e83f09d1ac05320f"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\claude-sessions\\session-003-architecture-2026-05-05.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "273db8ce22ab68dc016c3026b6659493",
+    "semantic_hash": "273db8ce22ab68dc016c3026b6659493"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\claude-sessions\\session-004-refactoring-2026-05-05.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "1b91b47e0bf2535197a354d3649358ad",
+    "semantic_hash": "1b91b47e0bf2535197a354d3649358ad"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\claude-sessions\\session-005-vv-2026-05-05.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "8172d2368488577b2e017c197e2cf323",
+    "semantic_hash": "8172d2368488577b2e017c197e2cf323"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\claude-sessions\\session-006-cost-risk-2026-05-05.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "a6b4684fe5cde249a7a6eeaa013ff562",
+    "semantic_hash": "a6b4684fe5cde249a7a6eeaa013ff562"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\claude-sessions\\session-007-operations-2026-05-05.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "f30d5e13bae82f64e8c324bb1e29539b",
+    "semantic_hash": "f30d5e13bae82f64e8c324bb1e29539b"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\DDP-001_Decommissioning_Disposal_Plan.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "e1f0a5b89e5706f01ecdcb661ab5ff28",
+    "semantic_hash": "e1f0a5b89e5706f01ecdcb661ab5ff28"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\ICD-001_BOT001_Supplier_ERP_Interface.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "620c23443fac709935b1ca571f572ca6",
+    "semantic_hash": "620c23443fac709935b1ca571f572ca6"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\ICD-002_BOT002_HR_IT_Facilities_Interface.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "e915dc727139cc44dd313d512eac6100",
+    "semantic_hash": "e915dc727139cc44dd313d512eac6100"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\ICD-003_BOT004_ERP_Bank_Interface.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "f41badec81898122eb48c058b27dd192",
+    "semantic_hash": "f41badec81898122eb48c058b27dd192"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\ICD-004_BOT005_Compliance_Portal_Interface.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "7335f2d7235a26ea2a78b3ed24bd6842",
+    "semantic_hash": "7335f2d7235a26ea2a78b3ed24bd6842"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\ICD-005_Observability_Interface.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "d98e1158936b12f5154908315305706f",
+    "semantic_hash": "d98e1158936b12f5154908315305706f"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\OSP-001_Operational_Support_Plan.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "bdbb450c8bced075baf56d0860b77e4f",
+    "semantic_hash": "bdbb450c8bced075baf56d0860b77e4f"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\SDD-001_System_Architecture_Document.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "5d07dea31f7613b6152d93222c678966",
+    "semantic_hash": "5d07dea31f7613b6152d93222c678966"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\SEMP-001_Systems_Engineering_Management_Plan.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "eaa1daaed5150b7100ded16a825f12e3",
+    "semantic_hash": "eaa1daaed5150b7100ded16a825f12e3"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\TSD-001_Trade_Study_RPA_Platform.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "c56187a5aace4033c6ebcedd46eb0b1a",
+    "semantic_hash": "c56187a5aace4033c6ebcedd46eb0b1a"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\TSD-002_Trade_Study_Deployment.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "9a2e2dc60b87f731a1564d60df6ba7c9",
+    "semantic_hash": "9a2e2dc60b87f731a1564d60df6ba7c9"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\TSD-003_Trade_Study_Integration_Pattern.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "a2752d775247dabf4664e041e1e7f8f3",
+    "semantic_hash": "a2752d775247dabf4664e041e1e7f8f3"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\docs\\change-log.md": {
+    "mtime": 1782528680.0,
+    "ast_hash": "d2e723a5c35bc7b00f748de2a021a4f5",
+    "semantic_hash": "d2e723a5c35bc7b00f748de2a021a4f5"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\monitoring\\grafana-dashboard-spec.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "f3633f2559d2a345745095b7e0d6f33d",
+    "semantic_hash": "f3633f2559d2a345745095b7e0d6f33d"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-001-invoice-processor\\requirements.txt": {
+    "mtime": 1782528640.0,
+    "ast_hash": "597bb462901a572bd526365dc6f05014",
+    "semantic_hash": "597bb462901a572bd526365dc6f05014"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-002-employee-onboarding\\requirements.txt": {
+    "mtime": 1782528640.0,
+    "ast_hash": "cd474a7ba9aef71457996a5a1712fabf",
+    "semantic_hash": "cd474a7ba9aef71457996a5a1712fabf"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-004-data-reconciliation\\requirements.txt": {
+    "mtime": 1782528640.0,
+    "ast_hash": "db21652e525d52eb6fd5f5bb1863b421",
+    "semantic_hash": "db21652e525d52eb6fd5f5bb1863b421"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\bots\\bot-005-compliance-audit\\requirements.txt": {
+    "mtime": 1782528640.0,
+    "ast_hash": "cd474a7ba9aef71457996a5a1712fabf",
+    "semantic_hash": "cd474a7ba9aef71457996a5a1712fabf"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\portfolio\\shared\\requirements.txt": {
+    "mtime": 1782528640.0,
+    "ast_hash": "ac67a93f605d4f1bb895aedae92741a1",
+    "semantic_hash": "ac67a93f605d4f1bb895aedae92741a1"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\presentation\\EXEC-001_Executive_Presentation.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "3a913a249816727f69378699530c0bf6",
+    "semantic_hash": "3a913a249816727f69378699530c0bf6"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\reports\\CBRA-001_Cost_Benefit_Risk_Analysis.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "1ef39467e8ef0de5f2fe1aff183e8bd2",
+    "semantic_hash": "1ef39467e8ef0de5f2fe1aff183e8bd2"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\reports\\RPAR-001_RPA_Portfolio_Assessment_Report.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "de4866ca6978f928aaee29455f55e0c7",
+    "semantic_hash": "de4866ca6978f928aaee29455f55e0c7"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\vv\\RTM.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "ff7b37e48ff191430615704918452970",
+    "semantic_hash": "ff7b37e48ff191430615704918452970"
+  },
+  "D:\\ClaudeCode\\rpa-portfolio-modernization-restored\\vv\\VVP-001_Verification_Validation_Master_Plan.md": {
+    "mtime": 1782528640.0,
+    "ast_hash": "c131113f9543c63f0c1b196e803653d0",
+    "semantic_hash": "c131113f9543c63f0c1b196e803653d0"
+  }
+}
